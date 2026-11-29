@@ -1,0 +1,431 @@
+[gd_scene format=3 uid="uid://bjkya47ll4lv6"]
+
+[ext_resource type="Script" uid="uid://cdbilgpywrbtg" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="Script" uid="uid://ba6j3f0df3oqb" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bavxs2i5estaq" path="res://chaser.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://eqb60hfs3qvg" path="res://finish_line.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bsxb1uqh7yl2w" path="res://runner_camera.gd" id="3_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://cmntplfgqadh2" path="res://asset/player/adventurer-idle-00-1.3.png" id="3_ryguw"]
+[ext_resource type="Script" uid="uid://b7vctc3xo764n" path="res://speed_label.gd" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cele6a8flgsxx" path="res://asset/player/adventurer-idle-01-1.3.png" id="4_d13ii"]
+[ext_resource type="Texture2D" uid="uid://chqfafkgcdqlo" path="res://asset/player/adventurer-idle-02-1.3.png" id="5_1u8w0"]
+[ext_resource type="Script" uid="uid://utyc1ne2euou" path="res://spike_strip.gd" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cblqhtlely0ya" path="res://asset/player/adventurer-idle-03-1.3.png" id="6_0odxb"]
+[ext_resource type="Script" uid="uid://bqn4x25t1vrxo" path="res://forest_background.gd" id="7_074og"]
+[ext_resource type="Texture2D" uid="uid://42tit2b4p520" path="res://asset/background/Layer_0011_0.png" id="7_cegan"]
+[ext_resource type="Texture2D" uid="uid://dqa7q30xhifcw" path="res://asset/player/adventurer-run-00-1.3.png" id="7_xuqvo"]
+[ext_resource type="Texture2D" uid="uid://bx5p6gwveg6m" path="res://asset/background/Layer_0010_1.png" id="8_82xsv"]
+[ext_resource type="Texture2D" uid="uid://b8k3bc3dgty0d" path="res://asset/player/adventurer-run-01-1.3.png" id="8_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://culno4bpv57og" path="res://asset/background/Layer_0009_2.png" id="9_getpj"]
+[ext_resource type="Texture2D" uid="uid://d4g734cwwlrec" path="res://asset/player/adventurer-run-02-1.3.png" id="9_kq58d"]
+[ext_resource type="Texture2D" uid="uid://r4esrqvkj1ve" path="res://asset/background/Layer_0008_3.png" id="10_ryguw"]
+[ext_resource type="Texture2D" uid="uid://cemiuwcvj5gre" path="res://asset/player/adventurer-run-03-1.3.png" id="10_seu75"]
+[ext_resource type="Texture2D" uid="uid://b41e58fifqyc1" path="res://asset/background/Layer_0007_Lights.png" id="11_d13ii"]
+[ext_resource type="Texture2D" uid="uid://xku778wclsfn" path="res://asset/player/adventurer-run-04-1.3.png" id="11_htxhm"]
+[ext_resource type="Texture2D" uid="uid://07m0ykbxny3c" path="res://asset/background/Layer_0006_4.png" id="12_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://bixjrr37gaer7" path="res://asset/player/adventurer-run-05-1.3.png" id="12_jq2sk"]
+[ext_resource type="Texture2D" uid="uid://c5np1onxko3u6" path="res://asset/background/Layer_0004_Lights.png" id="14_lswn8"]
+[ext_resource type="Texture2D" uid="uid://cxsepq8u3ave6" path="res://asset/background/Layer_0003_6.png" id="15_a6jrf"]
+[ext_resource type="Texture2D" uid="uid://b4rtv88sitl5e" path="res://asset/Boar/Idle/Idle-Sheet-export-Back.png" id="15_seu75"]
+[ext_resource type="Texture2D" uid="uid://c6s1v7j71yvq" path="res://asset/Boar/Run/Run-Sheet-Black.png" id="16_htxhm"]
+[ext_resource type="Texture2D" uid="uid://r6e1a22ao6y5" path="res://asset/background/Layer_0002_7.png" id="16_xuqvo"]
+[ext_resource type="AudioStream" uid="uid://dksbkqvkt17u" path="res://sound/pig_sound.mp3" id="17_jq2sk"]
+[ext_resource type="Texture2D" uid="uid://cb756p6cxgqa" path="res://asset/background/Layer_0001_8.png" id="17_qsp4k"]
+[ext_resource type="Texture2D" uid="uid://cv8b8kce5rqom" path="res://asset/background/Layer_0000_9.png" id="18_kq58d"]
+[ext_resource type="AudioStream" uid="uid://crg8uibpr617o" path="res://sound/background.wav" id="21_kq58d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k2a57"]
+size = Vector2(32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k2a57"]
+resource_name = "Idle"
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryguw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_d13ii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1u8w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0odxb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_xuqvo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qsp4k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_kq58d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_seu75")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_htxhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jq2sk")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htxhm"]
+atlas = ExtResource("15_seu75")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jq2sk"]
+atlas = ExtResource("15_seu75")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k2k6"]
+atlas = ExtResource("15_seu75")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rl1p"]
+atlas = ExtResource("15_seu75")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ok6jj"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_facbu"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(48, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1qrp"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(96, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_come4"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(144, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8e4i"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(192, 0, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lmeg"]
+atlas = ExtResource("16_htxhm")
+region = Rect2(240, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i8gks"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htxhm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jq2sk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k2k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rl1p")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ok6jj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_facbu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1qrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_come4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h8e4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lmeg")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 24.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i8gks"]
+size = Vector2(32, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4pe1"]
+size = Vector2(96, 20)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yaehf"]
+load_path = "res://.godot/imported/Layer_0005_5.png-ae053c3a58d41f32c0be38454f5badaf.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jxjk"]
+size = Vector2(26000, 32)
+
+[node name="Main" type="Node2D" unique_id=1047766645]
+script = ExtResource("1_7mycd")
+
+[node name="FloorPlaceholder" type="ColorRect" parent="." unique_id=2135155789]
+visible = false
+offset_top = 248.0
+offset_right = 26000.0
+offset_bottom = 280.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=225358709]
+position = Vector2(150, 200)
+collision_mask = 3
+floor_snap_length = 12.0
+script = ExtResource("1_ig7tw")
+
+[node name="PlayerPlaceholder" type="ColorRect" parent="Player" unique_id=1593175186]
+visible = false
+offset_right = 32.0
+offset_bottom = 48.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1470607920]
+position = Vector2(16, 24)
+shape = SubResource("RectangleShape2D_k2a57")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1330781804]
+position = Vector2(200, -225)
+position_smoothing_enabled = true
+script = ExtResource("3_qsp4k")
+
+[node name="PlayerSprite" type="AnimatedSprite2D" parent="Player" unique_id=385022509]
+position = Vector2(10.499993, 17.500006)
+scale = Vector2(1.6200001, 1.5945946)
+sprite_frames = SubResource("SpriteFrames_k2a57")
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.11347194
+
+[node name="Chaser" type="ColorRect" parent="." unique_id=454552034]
+z_index = -1
+offset_top = 200.0
+offset_right = 32.0
+offset_bottom = 248.0
+color = Color(0.73337764, 0.1897483, 0.16007765, 0)
+script = ExtResource("2_0xm2m")
+
+[node name="BoarSprite" type="AnimatedSprite2D" parent="Chaser" unique_id=1862443326]
+position = Vector2(-21.499994, 7.5000014)
+scale = Vector2(2.6458335, 2.4687498)
+sprite_frames = SubResource("SpriteFrames_i8gks")
+animation = &"run"
+autoplay = "idle"
+flip_h = true
+
+[node name="ChaseSound" type="AudioStreamPlayer2D" parent="Chaser" unique_id=467427433]
+stream = ExtResource("17_jq2sk")
+
+[node name="FinishLine" type="Label" parent="." unique_id=350940400]
+offset_left = 24100.0
+offset_top = 0.17
+offset_right = 24152.0
+offset_bottom = 23.17
+text = "FINISH"
+script = ExtResource("3_h2yge")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=624881135]
+
+[node name="SpeedLabel" type="Label" parent="HUD" unique_id=319779723]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1332.0
+offset_top = 16.0
+offset_right = -1168.0
+offset_bottom = 48.0
+grow_horizontal = 0
+text = "220 px/s"
+horizontal_alignment = 2
+script = ExtResource("4_1bvp3")
+
+[node name="NormalObstacles" type="Node2D" parent="." unique_id=1700360067]
+position = Vector2(450, 200)
+
+[node name="TestWall" type="StaticBody2D" parent="NormalObstacles" unique_id=79239838]
+collision_layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="NormalObstacles/TestWall" unique_id=1317162487]
+offset_right = 32.0
+offset_bottom = 48.0
+color = Color(0.9642897, 0.66242504, 0.29537332, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalObstacles/TestWall" unique_id=1651129933]
+position = Vector2(16, 24)
+shape = SubResource("RectangleShape2D_i8gks")
+
+[node name="SpikeStrip" type="Polygon2D" parent="NormalObstacles" unique_id=1657374651]
+position = Vector2(550, 48)
+script = ExtResource("5_lquwl")
+
+[node name="Hitbox" type="Area2D" parent="NormalObstacles/SpikeStrip" unique_id=555415384]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalObstacles/SpikeStrip/Hitbox" unique_id=148968147]
+position = Vector2(48, -10)
+shape = SubResource("RectangleShape2D_h4pe1")
+
+[node name="ShadowObstacles" type="Node2D" parent="." unique_id=208636467]
+position = Vector2(700, 200)
+
+[node name="ShadowWall" type="StaticBody2D" parent="ShadowObstacles" unique_id=1722528706]
+collision_layer = 4
+
+[node name="ColorRect" type="ColorRect" parent="ShadowObstacles/ShadowWall" unique_id=1444278163]
+offset_right = 32.0
+offset_bottom = 48.0
+color = Color(0.6193282, 0.3547654, 0.72728026, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShadowObstacles/ShadowWall" unique_id=1888376628]
+position = Vector2(16, 24)
+shape = SubResource("RectangleShape2D_i8gks")
+
+[node name="ForestBackground" type="CanvasLayer" parent="." unique_id=301042159]
+layer = -1
+script = ExtResource("7_074og")
+
+[node name="TextureRect" type="TextureRect" parent="ForestBackground" unique_id=1018144537]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_cegan")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ForestBackground" unique_id=1028793741]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_82xsv")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="ForestBackground" unique_id=761135702]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_getpj")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="ForestBackground" unique_id=1016928551]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_ryguw")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="ForestBackground" unique_id=1046596333]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("11_d13ii")
+expand_mode = 1
+
+[node name="TextureRect6" type="TextureRect" parent="ForestBackground" unique_id=1288887945]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_1u8w0")
+expand_mode = 1
+
+[node name="TextureRect7" type="TextureRect" parent="ForestBackground" unique_id=251010545]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_yaehf")
+expand_mode = 1
+
+[node name="TextureRect8" type="TextureRect" parent="ForestBackground" unique_id=1613167434]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_lswn8")
+expand_mode = 1
+
+[node name="NearBush" type="TextureRect" parent="ForestBackground" unique_id=316549091]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_a6jrf")
+expand_mode = 1
+
+[node name="NearTreetops" type="TextureRect" parent="ForestBackground" unique_id=1088544985]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_xuqvo")
+expand_mode = 1
+
+[node name="TextureRect11" type="TextureRect" parent="ForestBackground" unique_id=85271609]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_qsp4k")
+expand_mode = 1
+
+[node name="TextureRect12" type="TextureRect" parent="ForestBackground" unique_id=212532113]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_kq58d")
+expand_mode = 1
+
+[node name="ForestTint" type="CanvasModulate" parent="ForestBackground" unique_id=573258793]
+
+[node name="TestHill" type="StaticBody2D" parent="." unique_id=1877619278]
+position = Vector2(1200, 248)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TestHill" unique_id=816155314]
+polygon = PackedVector2Array(0, 0, 300, -48, 420, -48, 720, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="TestHill" unique_id=1370808200]
+polygon = PackedVector2Array(0, 0, 300, -48, 420, -48, 720, 0)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=583167976]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=816394675]
+position = Vector2(13000, 264)
+shape = SubResource("RectangleShape2D_2jxjk")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1829419537]
+stream = ExtResource("21_kq58d")
+volume_db = -30.0
+autoplay = true
